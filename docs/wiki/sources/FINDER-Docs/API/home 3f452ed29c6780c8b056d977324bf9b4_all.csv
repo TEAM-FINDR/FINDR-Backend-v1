@@ -1,0 +1,2 @@
+﻿기능명,Header,Method,Path,설명
+홈 맞춤 요약,Yes,GET,/api/v1/home,지원 가능/거의 가능/마감임박/추천 및 행동 제안 집계

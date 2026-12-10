@@ -1,0 +1,2 @@
+﻿기능명,Header,Method,Path,설명
+지원 자격 분석,Yes,GET,/api/v1/eligibility/opportunities/{id},필수/우대 규칙을 deterministic Rule Engine으로 판정

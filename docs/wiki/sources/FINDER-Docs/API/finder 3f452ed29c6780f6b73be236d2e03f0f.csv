@@ -1,0 +1,4 @@
+﻿기능명,Header,Method,Path,Query,설명
+FINDR Path 분석,Yes,GET,/api/v1/finder,,현재/미래 지원 가능 기회 및 추천 행동 집계
+추천 행동 상세,Yes,GET,/api/v1/finder/actions/{id},"cursor,limit",행동 실천 시 새롭게 열리는 기회 목록
+조건 변경 시뮬레이션,Yes,POST,/api/v1/finder/simulate,,실제 프로필 저장 없이 가상 조건으로 재판정

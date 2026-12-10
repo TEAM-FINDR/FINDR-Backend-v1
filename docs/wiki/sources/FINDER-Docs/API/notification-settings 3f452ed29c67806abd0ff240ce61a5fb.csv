@@ -1,0 +1,3 @@
+﻿기능명,Header,Method,Path,설명
+알림 설정 조회,Yes,GET,/api/v1/notification-settings,알림 채널 및 유형별 수신 설정 반환
+알림 설정 수정,Yes,PATCH,/api/v1/notification-settings,추천/마감/자격변경 등 수신 설정 변경

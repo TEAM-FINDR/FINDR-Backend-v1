@@ -1,0 +1,84 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FINDR Unified API",
+    "version": "1.0.0",
+    "description": "Application과 Web이 공유하는 FINDR API 계약"
+  },
+  "servers": [{"url": "/api/v1"}],
+  "tags": [
+    {"name": "Auth"}, {"name": "Users"}, {"name": "Profile"},
+    {"name": "Terms"}, {"name": "Opportunities"}, {"name": "Organizations"},
+    {"name": "Eligibility"}, {"name": "Home"}, {"name": "Finder"},
+    {"name": "Saved"}, {"name": "Notifications"}
+  ],
+  "paths": {
+    "/auth/apple": {"post": {"tags":["Auth"],"operationId":"appleLogin","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/auth/google": {"post": {"tags":["Auth"],"operationId":"googleLogin","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/auth/kakao": {"post": {"tags":["Auth"],"operationId":"kakaoLogin","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/auth/login": {"post": {"tags":["Auth"],"operationId":"emailLogin","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/AuthSuccess"},"400":{"$ref":"#/components/responses/BadRequest"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/auth/register": {"post": {"tags":["Auth"],"operationId":"register","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"},"409":{"$ref":"#/components/responses/Conflict"}}}},
+    "/auth/email/send-code": {"post": {"tags":["Auth"],"operationId":"sendEmailCode","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/auth/email/verify": {"post": {"tags":["Auth"],"operationId":"verifyEmailCode","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/auth/password/reset-request": {"post": {"tags":["Auth"],"operationId":"requestPasswordReset","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/auth/password/reset": {"post": {"tags":["Auth"],"operationId":"resetPassword","requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/auth/refresh": {"post": {"tags":["Auth"],"operationId":"refreshToken","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/AuthSuccess"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/auth/logout": {"post": {"tags":["Auth"],"operationId":"logout","security":[{"bearerAuth":[]}],"responses":{"204":{"description":"로그아웃 완료"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/users/me": {"get":{"tags":["Users"],"operationId":"getMe","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"},"401":{"$ref":"#/components/responses/Unauthorized"}}},"patch":{"tags":["Users"],"operationId":"updateMe","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"},"401":{"$ref":"#/components/responses/Unauthorized"}}},"delete":{"tags":["Users"],"operationId":"deleteMe","security":[{"bearerAuth":[]}],"responses":{"204":{"description":"회원 탈퇴 완료"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/users/me/consents": {"post":{"tags":["Users"],"operationId":"saveConsents","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/terms": {"get":{"tags":["Terms"],"operationId":"getTerms","parameters":[{"$ref":"#/components/parameters/locale"}],"responses":{"200":{"$ref":"#/components/responses/Success"}}}},
+    "/profile": {"get":{"tags":["Profile"],"operationId":"getProfile","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"},"401":{"$ref":"#/components/responses/Unauthorized"}}},"patch":{"tags":["Profile"],"operationId":"updateProfile","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/profile/certifications": {"get":{"tags":["Profile"],"operationId":"getCertifications","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"}}},"post":{"tags":["Profile"],"operationId":"addCertification","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"201":{"$ref":"#/components/responses/Success"}}}},
+    "/profile/certifications/{id}": {"delete":{"tags":["Profile"],"operationId":"deleteCertification","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"204":{"description":"삭제 완료"},"404":{"$ref":"#/components/responses/NotFound"}}}},
+    "/profile/educations": {"get":{"tags":["Profile"],"operationId":"getEducations","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"}}},"post":{"tags":["Profile"],"operationId":"addEducation","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"201":{"$ref":"#/components/responses/Success"}}}},
+    "/profile/educations/{id}": {"delete":{"tags":["Profile"],"operationId":"deleteEducation","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"204":{"description":"삭제 완료"}}}},
+    "/profile/experiences": {"get":{"tags":["Profile"],"operationId":"getExperiences","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"}}},"post":{"tags":["Profile"],"operationId":"addExperience","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"201":{"$ref":"#/components/responses/Success"}}}},
+    "/profile/experiences/{id}": {"patch":{"tags":["Profile"],"operationId":"updateExperience","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"}}},"delete":{"tags":["Profile"],"operationId":"deleteExperience","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"204":{"description":"삭제 완료"}}}},
+    "/profile/skills": {"get":{"tags":["Profile"],"operationId":"getSkills","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"}}},"post":{"tags":["Profile"],"operationId":"addSkill","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"201":{"$ref":"#/components/responses/Success"}}}},
+    "/profile/skills/{id}": {"delete":{"tags":["Profile"],"operationId":"deleteSkill","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"204":{"description":"삭제 완료"}}}},
+    "/opportunities": {"get":{"tags":["Opportunities"],"operationId":"listOpportunities","security":[{}, {"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/query"},{"$ref":"#/components/parameters/cursor"},{"$ref":"#/components/parameters/limit"},{"name":"category","in":"query","schema":{"type":"string"}},{"name":"region","in":"query","schema":{"type":"string"}},{"name":"status","in":"query","schema":{"type":"string"}},{"name":"format","in":"query","schema":{"type":"string"}},{"name":"deadline","in":"query","schema":{"type":"string"}},{"name":"eligibility","in":"query","schema":{"type":"string"}},{"name":"sort","in":"query","schema":{"type":"string"}},{"name":"page","in":"query","schema":{"type":"integer","minimum":1}}],"responses":{"200":{"$ref":"#/components/responses/ListSuccess"}}}},
+    "/opportunities/{id}": {"get":{"tags":["Opportunities"],"operationId":"getOpportunity","parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"200":{"$ref":"#/components/responses/Success"},"404":{"$ref":"#/components/responses/NotFound"}}}},
+    "/opportunities/{id}/apply": {"post":{"tags":["Opportunities"],"operationId":"applyOpportunity","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"200":{"$ref":"#/components/responses/Success"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/opportunities/{id}/share": {"get":{"tags":["Opportunities"],"operationId":"getOpportunityShareUrl","parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"200":{"$ref":"#/components/responses/Success"}}}},
+    "/organizations/{id}": {"get":{"tags":["Organizations"],"operationId":"getOrganization","parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"200":{"$ref":"#/components/responses/Success"},"404":{"$ref":"#/components/responses/NotFound"}}}},
+    "/organizations/{id}/opportunities": {"get":{"tags":["Organizations"],"operationId":"listOrganizationOpportunities","parameters":[{"$ref":"#/components/parameters/id"},{"$ref":"#/components/parameters/cursor"},{"$ref":"#/components/parameters/limit"}],"responses":{"200":{"$ref":"#/components/responses/ListSuccess"}}}},
+    "/eligibility/opportunities/{id}": {"get":{"tags":["Eligibility"],"operationId":"analyzeEligibility","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"200":{"$ref":"#/components/responses/Success"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/home": {"get":{"tags":["Home"],"operationId":"getHome","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/finder": {"get":{"tags":["Finder"],"operationId":"getFinder","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"},"401":{"$ref":"#/components/responses/Unauthorized"}}}},
+    "/finder/actions/{id}": {"get":{"tags":["Finder"],"operationId":"getFinderAction","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"},{"$ref":"#/components/parameters/cursor"},{"$ref":"#/components/parameters/limit"}],"responses":{"200":{"$ref":"#/components/responses/ListSuccess"}}}},
+    "/finder/simulate": {"post":{"tags":["Finder"],"operationId":"simulateFinder","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"},"400":{"$ref":"#/components/responses/BadRequest"}}}},
+    "/saved": {"get":{"tags":["Saved"],"operationId":"listSaved","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/cursor"},{"$ref":"#/components/parameters/limit"},{"name":"sort","in":"query","schema":{"type":"string"}}],"responses":{"200":{"$ref":"#/components/responses/ListSuccess"}}}},
+    "/saved/{opportunityId}": {"post":{"tags":["Saved"],"operationId":"saveOpportunity","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/opportunityId"}],"responses":{"201":{"$ref":"#/components/responses/Success"}}},"delete":{"tags":["Saved"],"operationId":"unsaveOpportunity","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/opportunityId"}],"responses":{"204":{"description":"저장 해제 완료"}}}},
+    "/notifications": {"get":{"tags":["Notifications"],"operationId":"listNotifications","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/cursor"},{"$ref":"#/components/parameters/limit"},{"name":"unreadOnly","in":"query","schema":{"type":"boolean"}}],"responses":{"200":{"$ref":"#/components/responses/ListSuccess"}}}},
+    "/notifications/{id}/read": {"patch":{"tags":["Notifications"],"operationId":"markNotificationRead","security":[{"bearerAuth":[]}],"parameters":[{"$ref":"#/components/parameters/id"}],"responses":{"200":{"$ref":"#/components/responses/Success"}}}},
+    "/notifications/read-all": {"post":{"tags":["Notifications"],"operationId":"markAllNotificationsRead","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"}}}},
+    "/notification-settings": {"get":{"tags":["Notifications"],"operationId":"getNotificationSettings","security":[{"bearerAuth":[]}],"responses":{"200":{"$ref":"#/components/responses/Success"}}},"patch":{"tags":["Notifications"],"operationId":"updateNotificationSettings","security":[{"bearerAuth":[]}],"requestBody":{"$ref":"#/components/requestBodies/Json"},"responses":{"200":{"$ref":"#/components/responses/Success"}}}}
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth":{"type":"http","scheme":"bearer","bearerFormat":"JWT"}},
+    "parameters": {
+      "id":{"name":"id","in":"path","required":true,"schema":{"type":"string"}},
+      "opportunityId":{"name":"opportunityId","in":"path","required":true,"schema":{"type":"string"}},
+      "locale":{"name":"locale","in":"query","required":false,"schema":{"type":"string","default":"ko-KR"}},
+      "query":{"name":"query","in":"query","required":false,"schema":{"type":"string"}},
+      "cursor":{"name":"cursor","in":"query","required":false,"schema":{"type":"string"}},
+      "limit":{"name":"limit","in":"query","required":false,"schema":{"type":"integer","minimum":1,"maximum":100,"default":20}}
+    },
+    "requestBodies": {"Json":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}},
+    "responses": {
+      "Success":{"description":"성공","content":{"application/json":{"schema":{"$ref":"#/components/schemas/GenericResponse"}}}},
+      "AuthSuccess":{"description":"인증 성공","content":{"application/json":{"schema":{"$ref":"#/components/schemas/AuthResponse"}}}},
+      "ListSuccess":{"description":"목록 조회 성공","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ListResponse"}}}},
+      "BadRequest":{"description":"잘못된 요청","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},
+      "Unauthorized":{"description":"인증 실패","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},
+      "NotFound":{"description":"리소스 없음","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}},
+      "Conflict":{"description":"충돌","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorResponse"}}}}
+    },
+    "schemas": {
+      "GenericResponse":{"type":"object","additionalProperties":true},
+      "ListResponse":{"type":"object","required":["items"],"properties":{"items":{"type":"array","items":{"type":"object","additionalProperties":true}},"nextCursor":{"type":["string","null"]},"total":{"type":"integer"}}},
+      "AuthResponse":{"type":"object","properties":{"accessToken":{"type":"string"},"refreshToken":{"type":"string"},"expiresIn":{"type":"integer"},"profileCompleted":{"type":"boolean"}}},
+      "ErrorResponse":{"type":"object","required":["code","message"],"properties":{"code":{"type":"string"},"message":{"type":"string"},"field":{"type":"string"},"resourceId":{"type":"string"},"traceId":{"type":"string"},"retryAfterSeconds":{"type":"integer"}}}
+    }
+  }
+}

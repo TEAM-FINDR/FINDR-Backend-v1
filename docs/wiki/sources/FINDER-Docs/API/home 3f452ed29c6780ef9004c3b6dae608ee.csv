@@ -1,0 +1,2 @@
+﻿기능명,Header,Method,Path,설명
+홈 맞춤 데이터,Yes,GET,/api/v1/home,로그인 사용자 맞춤 추천/지원 가능 집계
