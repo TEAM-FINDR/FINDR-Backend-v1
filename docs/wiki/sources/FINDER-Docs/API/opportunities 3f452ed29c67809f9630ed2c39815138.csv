@@ -1,0 +1,5 @@
+﻿기능명,Header,Method,Path,Query,설명
+공개 기회 목록/검색,No,GET,/api/v1/opportunities,"query,category,region,status,format,deadline,eligibility,sort,cursor,limit,page","검색, 필터, 정렬, 페이지네이션 및 공개 기회 미리보기"
+기회 상세 조회,No,GET,/api/v1/opportunities/{id},,공개 공고 상세 정보 및 미리보기용 데이터 조회
+지원 링크 발급,Yes,POST,/api/v1/opportunities/{id}/apply,,지원 버튼 클릭 집계 및 외부 신청 URL 반환
+공유 URL 조회,No,GET,/api/v1/opportunities/{id}/share,,공유 페이지에 사용할 정규 URL 반환

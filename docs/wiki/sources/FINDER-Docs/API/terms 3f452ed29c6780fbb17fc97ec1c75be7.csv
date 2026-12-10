@@ -1,0 +1,2 @@
+﻿기능명,Header,Method,Path,Query,설명
+약관 목록,No,GET,/api/v1/terms,locale,필수/선택 약관 최신 버전 조회

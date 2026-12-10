@@ -1,0 +1,4 @@
+﻿기능명,Header,Method,Path,Query,설명
+기회 저장,Yes,POST,/api/v1/saved/{opportunityId},,로그인 사용자 기회 저장
+기회 저장 해제,Yes,DELETE,/api/v1/saved/{opportunityId},,로그인 사용자 기회 저장 해제
+저장한 기회 목록,Yes,GET,/api/v1/saved,"cursor,limit,sort",앱과 동기화된 북마크 목록 제공

@@ -1,0 +1,5 @@
+﻿기능명,Header,Method,Path,설명
+내 계정 수정,Yes,PATCH,/api/v1/users/me,이메일 등 계정 정보 변경 및 재인증 검증
+회원 탈퇴,Yes,DELETE,/api/v1/users/me,재인증 후 탈퇴 처리 및 세션 무효화
+내 계정 조회,Yes,GET,/api/v1/users/me,사용자 계정/가입상태 요약
+약관 동의 저장,Yes,POST,/api/v1/users/me/consents,약관별 동의 여부와 동의 시점 저장

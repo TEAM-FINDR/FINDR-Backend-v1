@@ -1,0 +1,16 @@
+﻿기능명,Header,Method,Path,설명
+보유 자격 삭제,Yes,DELETE,/api/v1/profile/certifications/{id},프로필 보유 자격 삭제
+보유 자격 조회,Yes,GET,/api/v1/profile/certifications,보유 자격증 조회
+프로필 저장 및 수정,Yes,PATCH,/api/v1/profile,기본정보/관심 분야/기회 유형 수정 및 자격 재분석 처리
+교육 이력 삭제,Yes,DELETE,/api/v1/profile/educations/{id},학력/교육 이력 삭제
+프로필 조회,Yes,GET,/api/v1/profile,"기본정보, 현재 상태, 관심사 및 조건 조회"
+보유 자격 추가,Yes,POST,/api/v1/profile/certifications,자격 추가 및 자격 엔진 재평가
+교육 이력 등록,Yes,POST,/api/v1/profile/educations,학력/교육 이력 생성
+교육 이력 조회,Yes,GET,/api/v1/profile/educations,학력 및 교육 이력 조회
+역량 조회,Yes,GET,/api/v1/profile/skills,역량/스킬 조회
+역량 삭제,Yes,DELETE,/api/v1/profile/skills/{id},역량/스킬 삭제
+경험 이력 등록,Yes,POST,/api/v1/profile/experiences,경험 이력 등록
+경험 이력 조회,Yes,GET,/api/v1/profile/experiences,활동/경력/포트폴리오 경험 조회
+역량 등록,Yes,POST,/api/v1/profile/skills,역량/스킬 추가
+경험 이력 삭제,Yes,DELETE,/api/v1/profile/experiences/{id},경험 이력 삭제
+경험 이력 수정,Yes,PATCH,/api/v1/profile/experiences/{id},기존 경험 수정

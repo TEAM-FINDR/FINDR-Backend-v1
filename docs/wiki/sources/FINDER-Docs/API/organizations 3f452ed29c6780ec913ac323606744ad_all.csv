@@ -1,0 +1,3 @@
+﻿기능명,Header,Method,Path,Query,설명
+기관 정보 조회,No,GET,/api/v1/organizations/{id},,기회 주최/주관 기관 조회
+기관별 기회 목록,No,GET,/api/v1/organizations/{id}/opportunities,"cursor,limit",해당 기관의 공개 기회 목록 반환

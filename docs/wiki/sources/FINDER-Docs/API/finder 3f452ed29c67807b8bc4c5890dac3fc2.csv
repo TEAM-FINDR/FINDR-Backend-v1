@@ -1,0 +1,4 @@
+﻿기능명,Header,Method,Path,Query,설명
+FINDR Path 요약,Yes,GET,/api/v1/finder,,현재/미래 지원 가능 기회와 행동별 unlock 효과 계산
+추천 행동 상세,Yes,GET,/api/v1/finder/actions/{id},"cursor,limit",특정 Action을 가상 적용한 뒤 새로 열리는 기회 제공
+What-if 시뮬레이션,Yes,POST,/api/v1/finder/simulate,,실제 프로필 변경 없이 가상 조건으로 자격 분석 비교
