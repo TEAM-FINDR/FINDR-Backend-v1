@@ -23,5 +23,5 @@
 
 ## 관련 지식
 
-- [제품 도메인 지도](../../product/domain-map.md)
-- [API 색인](../../api/index.md)
+- [제품 도메인 지도](../../../product/domain-map.md)
+- [API 색인](../../../api/index.md)

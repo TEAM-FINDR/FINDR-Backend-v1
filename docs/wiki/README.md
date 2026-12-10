@@ -1,4 +1,4 @@
-﻿# FINDR LLM Wiki
+# FINDR LLM Wiki
 
 FINDR 제품 기능, API 계약, 클라이언트별 흐름과 백엔드 구현 정책을 계층별로 탐색하는 문서입니다.
 
@@ -19,8 +19,8 @@ FINDR 제품 기능, API 계약, 클라이언트별 흐름과 백엔드 구현 �
 - [API 계약](api/index.md)
 - [원천 파일 전체 목록 및 체크섬](source-inventory.md)
 - [원천 자료 간 차이와 미결정 사항](unresolved-differences.md)
-- [원본 자료 보관소](sources/FINDER-Docs/README.md)
-- [백엔드 구현 문서](../README.md#주요-경로)
+- [원본 자료 보관소](sources/README.md)
+- [백엔드 구현 문서](../../README.md#주요-경로)
 
 ## 기준과 주의
 

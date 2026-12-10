@@ -37,7 +37,14 @@ API 계약은 통합 OpenAPI의 operation 단위로 분할했습니다. 원본 �
 
 ## 플랫폼 전용
 
-APP 전용 `POST /devices`, `DELETE /devices/{id}`는 [APP OpenAPI](../sources/FINDER-Docs/openapi-app.json)에 정의되어 있습니다. 공통 명세와 구분해 확인하세요.
+APP 전용 기기 API는 다음과 같습니다. 공통 명세와 구분해 확인하세요.
+
+| Method | 경로 | 계약 페이지 |
+|---|---|---|
+| POST | `/devices` | [등록](endpoints/post-devices.md) |
+| DELETE | `/devices/{id}` | [제거](endpoints/delete-devices-id.md) |
+
+- [APP OpenAPI 원본](../sources/FINDER-Docs/openapi-app.json)
 
 ## 백엔드 구현 문서
 
