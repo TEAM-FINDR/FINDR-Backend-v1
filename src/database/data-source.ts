@@ -8,6 +8,8 @@ import { UserEntity } from '../auth/entities/user.entity';
 import { CreateAuthTables1700000000000 } from './migrations/1700000000000-CreateAuthTables';
 import { DomainEventEntity } from '../events/entities/domain-event.entity';
 import { CreateDomainEventOutbox1793817418067 } from './migrations/1793817418067-CreateDomainEventOutbox';
+import { DeviceEntity } from '../devices/entities/device.entity';
+import { CreateDevices1798500000001 } from './migrations/1798500000001-CreateDevices';
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -17,7 +19,13 @@ if (!databaseUrl) {
 export default new DataSource({
   type: 'postgres',
   url: databaseUrl,
-  entities: [UserEntity, AuthIdentityEntity, AuthSessionEntity, AuthChallengeEntity, DomainEventEntity],
-  migrations: [CreateAuthTables1700000000000, CreateDomainEventOutbox1793817418067],
+  entities: [
+    UserEntity, AuthIdentityEntity, AuthSessionEntity, AuthChallengeEntity, DomainEventEntity,
+    DeviceEntity,
+  ],
+  migrations: [
+    CreateAuthTables1700000000000, CreateDomainEventOutbox1793817418067,
+    CreateDevices1798500000001,
+  ],
   synchronize: false,
 });
