@@ -76,4 +76,4 @@ npm run build
 npm run start:prod
 ```
 
-개발 모드에서는 `npm run start:dev`를 사용합니다.
+개발 모드에서는 `npm run start:dev`를 사용합니다. 단위 테스트는 `npm test`로 실행합니다.
