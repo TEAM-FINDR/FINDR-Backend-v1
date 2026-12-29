@@ -22,8 +22,12 @@ NestJS가 시작될 때 TypeORM DataSource 초기화가 완료되어야 앱이 �
 | `auth_identities` | OAuth 제공자 계정 연결 | 사용자 FK, `(provider, provider_subject)` 유일 |
 | `auth_sessions` | refresh token 해시와 세션 수명 | 사용자 FK, 토큰 해시 유일 |
 | `auth_challenges` | 이메일 인증·비밀번호 재설정 challenge | 사용자 FK(nullable), 이메일/목적 조회 인덱스 |
+| `devices` | APP 푸시 기기 토큰 | 사용자 FK, 토큰 유일. 다른 계정이 같은 토큰을 등록하면 새 ID로 소유자를 이전 |
+| `profile_skills` | 역량 | 사용자 FK, `(user_id, lower(name))` 유일 |
+| `profile_certifications` | 보유 자격 | 사용자 FK, 같은 이름 중복 허용 |
+| `profile_experiences` | 경험 이력 | 사용자 FK, 같은 이름 중복 허용 |
 
-사용자 삭제 시 연결된 OAuth identity, 세션, challenge는 외래 키의 `ON DELETE CASCADE`로 함께 삭제합니다. 현재 API에는 계정 삭제 동작이 없습니다. 세션 폐기는 행을 삭제하지 않고 `revoked_at`에 기록해 재사용을 차단합니다. 소비되었거나 만료된 challenge는 30일, 폐기되었거나 만료된 세션은 90일 보관 후 정리 대상입니다. 현재 정리 작업은 자동화되어 있지 않으므로 운영 배포 전에 정기 정리 작업을 연결해야 합니다.
+사용자 삭제 시 연결된 OAuth identity, 세션, challenge, 기기, 역량, 자격, 경험은 외래 키의 `ON DELETE CASCADE`로 함께 삭제합니다. 현재 API에는 계정 삭제 동작이 없습니다. 세션 폐기는 행을 삭제하지 않고 `revoked_at`에 기록해 재사용을 차단합니다. 소비되었거나 만료된 challenge는 30일, 폐기되었거나 만료된 세션은 90일 보관 후 정리 대상입니다. 현재 정리 작업은 자동화되어 있지 않으므로 운영 배포 전에 정기 정리 작업을 연결해야 합니다.
 
 ## 저장소 경계와 트랜잭션
 
