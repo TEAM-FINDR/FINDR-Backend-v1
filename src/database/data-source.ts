@@ -16,6 +16,7 @@ import { ProfileCertificationEntity } from '../profiles/entities/profile-certifi
 import { CreateProfileCertifications1798500000003 } from './migrations/1798500000003-CreateProfileCertifications';
 import { ProfileExperienceEntity } from '../profiles/entities/profile-experience.entity';
 import { CreateProfileExperiences1798500000004 } from './migrations/1798500000004-CreateProfileExperiences';
+import { AddProfileListCursorIndexes1798500000005 } from './migrations/1798500000005-AddProfileListCursorIndexes';
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -35,6 +36,7 @@ export default new DataSource({
     CreateProfileSkills1798500000002,
     CreateProfileCertifications1798500000003,
     CreateProfileExperiences1798500000004,
+    AddProfileListCursorIndexes1798500000005,
   ],
   synchronize: false,
 });

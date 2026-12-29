@@ -1,7 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { ApiErrorCode, ApiException } from '../common/errors/api-error';
 import { ProfileItemCreatedResponse, ProfileItemDto, ProfileItemListResponse } from './dto/profile-item.dto';
+import { ProfileListQueryDto } from './dto/profile-list-query.dto';
 import { ExperiencesRepository } from './ports/experiences.repository';
+import { decodeProfileCursor, encodeProfileCursor } from './profile-cursor';
 
 const notFound = () => new ApiException(404, ApiErrorCode.RESOURCE_NOT_FOUND, '경험을 찾을 수 없습니다.');
 
@@ -9,10 +11,10 @@ const notFound = () => new ApiException(404, ApiErrorCode.RESOURCE_NOT_FOUND, '�
 export class ExperiencesService {
   constructor(private readonly experiences: ExperiencesRepository) {}
 
-  async list(userId: string): Promise<ProfileItemListResponse> {
-    const items = (await this.experiences.list(userId))
-      .map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
-    return { items, nextCursor: null, total: items.length };
+  async list(userId: string, query: ProfileListQueryDto): Promise<ProfileItemListResponse> {
+    const page = await this.experiences.list(userId, decodeProfileCursor(query.cursor), query.limit);
+    const items = page.items.map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
+    return { items, nextCursor: page.nextCursor ? encodeProfileCursor(page.nextCursor) : null, total: page.total };
   }
 
   async create(userId: string, { name, acquiredAt = null }: ProfileItemDto): Promise<ProfileItemCreatedResponse> {

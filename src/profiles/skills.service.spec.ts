@@ -10,7 +10,9 @@ const service = (overrides: Partial<SkillsRepository>) => new SkillsService(over
 test('lists without leaking userId', async () => {
   const row = { id: 's1', userId: 'u1', name: 'TypeScript', acquiredAt: null, createdAt: new Date() };
   const { userId: _, ...item } = row;
-  assert.deepEqual(await service({ list: async () => [row] }).list('u1'), { items: [item], nextCursor: null, total: 1 });
+  assert.deepEqual(await service({ list: async () => ({ items: [row], nextCursor: null, total: 1 }) }).list('u1', { limit: 20 }), {
+    items: [item], nextCursor: null, total: 1,
+  });
 });
 
 test('maps a duplicate name to 409 on name', async () => {

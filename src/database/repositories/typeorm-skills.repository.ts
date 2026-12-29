@@ -5,6 +5,8 @@ import { ProfileSkillEntity } from '../../profiles/entities/profile-skill.entity
 import { SkillsRepository } from '../../profiles/ports/skills.repository';
 import { profileChangedEvent } from '../../profiles/profile-changed.event';
 import { TypeOrmEventOutboxRepository } from './typeorm-event-outbox.repository';
+import { ProfileItemCursor } from '../../profiles/profile-cursor';
+import { ProfileItemPage } from '../../profiles/ports/profile-item-page';
 
 @Injectable()
 export class TypeOrmSkillsRepository extends SkillsRepository {
@@ -13,8 +15,20 @@ export class TypeOrmSkillsRepository extends SkillsRepository {
     @Inject(EventOutboxRepository) private readonly outbox: TypeOrmEventOutboxRepository,
   ) { super(); }
 
-  list(userId: string) {
-    return this.dataSource.getRepository(ProfileSkillEntity).find({ where: { userId }, order: { createdAt: 'DESC', id: 'DESC' } });
+  async list(userId: string, cursor: ProfileItemCursor | null, limit: number): Promise<ProfileItemPage<ProfileSkillEntity>> {
+    const repository = this.dataSource.getRepository(ProfileSkillEntity);
+    const count = await repository.count({ where: { userId } });
+    const query = repository.createQueryBuilder('item').where('item.user_id = :userId', { userId });
+    if (cursor) {
+      query.andWhere('(item.created_at < CAST(:createdAt AS timestamptz) OR (item.created_at = CAST(:createdAt AS timestamptz) AND item.id < :id))', cursor);
+    }
+    const { entities, raw } = await query.addSelect('item.created_at::text', 'cursor_created_at')
+      .orderBy('item.created_at', 'DESC').addOrderBy('item.id', 'DESC').take(limit + 1).getRawAndEntities();
+    const items = entities.slice(0, limit);
+    const nextCursor = entities.length > limit && items.length > 0
+      ? { createdAt: raw[limit - 1].cursor_created_at as string, id: items[items.length - 1].id }
+      : null;
+    return { items, nextCursor, total: count };
   }
 
   create(userId: string, name: string, acquiredAt: string | null) {

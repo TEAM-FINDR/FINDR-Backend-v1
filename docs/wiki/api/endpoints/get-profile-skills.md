@@ -20,9 +20,13 @@
                                         ]
                      }
                  ],
+    "parameters":  [
+                      {"$ref": "#/components/parameters/cursor"},
+                      {"$ref": "#/components/parameters/limit"}
+                  ],
     "responses":  {
                       "200":  {
-                                  "$ref":  "#/components/responses/Success"
+                                  "$ref":  "#/components/responses/ListSuccess"
                               }
                   }
 }

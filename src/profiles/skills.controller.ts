@@ -1,10 +1,11 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Post, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Query, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { AccessTokenGuard } from '../auth/auth.guard';
 import { AuthUser } from '../auth/auth.types';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { IdParamDto } from '../common/dto/id-param.dto';
 import { ProfileItemDto } from './dto/profile-item.dto';
+import { ProfileListQueryDto } from './dto/profile-list-query.dto';
 import { SkillsService } from './skills.service';
 
 @ApiTags('프로필')
@@ -16,7 +17,9 @@ export class SkillsController {
 
   @Get()
   @ApiOperation({ summary: '내 역량 목록 조회' })
-  list(@CurrentUser() user: AuthUser) { return this.skills.list(user.userId); }
+  @ApiQuery({ name: 'cursor', required: false, type: String, description: 'Opaque cursor from the previous response.' })
+  @ApiQuery({ name: 'limit', required: false, type: Number, minimum: 1, maximum: 100, default: 20 })
+  list(@CurrentUser() user: AuthUser, @Query() query: ProfileListQueryDto) { return this.skills.list(user.userId, query); }
 
   @Post()
   @ApiOperation({ summary: '역량 등록' })
