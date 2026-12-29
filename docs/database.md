@@ -26,8 +26,15 @@ NestJS가 시작될 때 TypeORM DataSource 초기화가 완료되어야 앱이 �
 | `profile_skills` | 역량 | 사용자 FK, `(user_id, lower(name))` 유일 |
 | `profile_certifications` | 보유 자격 | 사용자 FK, 같은 이름 중복 허용 |
 | `profile_experiences` | 경험 이력 | 사용자 FK, 같은 이름 중복 허용 |
+| `profile_educations` | 교육 이력 | 사용자 FK, 같은 이름 중복 허용 |
+| `profiles` | 기본 프로필 | 사용자 FK가 기본 키(사용자당 1행) |
+| `notifications` | 알림 센터 항목 | 사용자 FK, `dedupe_key` 유일 |
+| `organizations` | 기회 주최 기관 | 기회가 남아 있으면 삭제 불가 |
+| `opportunities` | 기회 | 기관 FK, `is_public`인 행만 API에 노출 |
+| `opportunity_apply_clicks` | 지원 링크 클릭 기록 | 사용자·기회 FK |
+| `saved_opportunities` | 저장한 기회 | 사용자·기회 FK, `(user_id, opportunity_id)` 유일 |
 
-사용자 삭제 시 연결된 OAuth identity, 세션, challenge, 기기, 역량, 자격, 경험은 외래 키의 `ON DELETE CASCADE`로 함께 삭제합니다. 현재 API에는 계정 삭제 동작이 없습니다. 세션 폐기는 행을 삭제하지 않고 `revoked_at`에 기록해 재사용을 차단합니다. 소비되었거나 만료된 challenge는 30일, 폐기되었거나 만료된 세션은 90일 보관 후 정리 대상입니다. 현재 정리 작업은 자동화되어 있지 않으므로 운영 배포 전에 정기 정리 작업을 연결해야 합니다.
+사용자 삭제 시 연결된 OAuth identity, 세션, challenge, 기기, 프로필과 이력, 알림, 저장, 지원 클릭 기록은 외래 키의 `ON DELETE CASCADE`로 함께 삭제합니다. 현재 API에는 계정 삭제 동작이 없습니다. 세션 폐기는 행을 삭제하지 않고 `revoked_at`에 기록해 재사용을 차단합니다. 소비되었거나 만료된 challenge는 30일, 폐기되었거나 만료된 세션은 90일 보관 후 정리 대상입니다. 현재 정리 작업은 자동화되어 있지 않으므로 운영 배포 전에 정기 정리 작업을 연결해야 합니다.
 
 ## 저장소 경계와 트랜잭션
 
