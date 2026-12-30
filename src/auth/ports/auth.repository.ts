@@ -30,6 +30,7 @@ export abstract class AuthRepository {
   abstract createIdentity(userId: string, provider: OAuthProvider, subject: string): Promise<void>;
   abstract replaceChallenge(record: NewChallengeRecord, at: Date, minimumIntervalMs?: number): Promise<boolean>;
   abstract verifyEmail(email: string, tokenHash: string, at: Date): Promise<UserEntity | null>;
+  abstract confirmEmailChange(userId: string, tokenHash: string, at: Date): Promise<string | null>;
   abstract resetPassword(tokenHash: string, passwordHash: string, at: Date): Promise<boolean>;
   abstract createSession(session: Pick<AuthSessionEntity, 'id' | 'userId' | 'refreshTokenHash' | 'expiresAt'>): Promise<void>;
   abstract findActiveSession(sessionId: string, now: Date): Promise<AuthSessionEntity | null>;

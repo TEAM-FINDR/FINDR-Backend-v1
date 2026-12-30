@@ -2,13 +2,13 @@ import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHmac, randomBytes } from 'node:crypto';
 import { ApiErrorCode, ApiException } from '../common/errors/api-error';
-import { EMAIL_VERIFICATION_PURPOSE, PASSWORD_RESET_PURPOSE } from './auth.constants';
+import { EMAIL_CHANGE_PURPOSE, EMAIL_VERIFICATION_PURPOSE, PASSWORD_RESET_PURPOSE } from './auth.constants';
 import { ExternalIdentity, OAuthProvider } from './auth.types';
 import { EmailService } from './email.service';
 import { OAuthVerifierService } from './oauth-verifier.service';
 import { PasswordService } from './password.service';
 import { TokenService } from './token.service';
-import { EmailPasswordDto, EmailDto, ResetPasswordDto, VerifyEmailDto } from './dto/auth.dto';
+import { EmailPasswordDto, EmailDto, RequestEmailChangeDto, ResetPasswordDto, VerifyEmailChangeDto, VerifyEmailDto } from './dto/auth.dto';
 import { AuthRepository } from './ports/auth.repository';
 
 @Injectable()
@@ -48,6 +48,36 @@ export class AuthService {
     const user = await this.repository.verifyEmail(email, this.hashChallenge(input.code), new Date());
     if (!user) throw this.invalidChallenge();
     return this.tokens.createSession(user);
+  }
+
+  async requestEmailChange(userId: string, input: RequestEmailChangeDto) {
+    const email = this.normalizeEmail(input.email);
+    const user = await this.repository.findUserById(userId);
+    if (!user) throw new ApiException(404, ApiErrorCode.RESOURCE_NOT_FOUND, '사용자를 찾을 수 없습니다.');
+    if (!user.passwordHash || !(await this.passwords.verify(user.passwordHash, input.currentPassword))) {
+      throw new ApiException(401, ApiErrorCode.AUTH_TOKEN_INVALID, '현재 비밀번호가 올바르지 않습니다.');
+    }
+    if (user.email === email) throw this.conflict('현재 사용 중인 이메일과 같습니다.');
+    if (await this.repository.findUserByEmail(email)) throw this.conflict('이미 사용 중인 이메일입니다.');
+
+    const code = randomIntCode();
+    const stored = await this.storeChallenge(
+      email,
+      EMAIL_CHANGE_PURPOSE,
+      this.hashChallenge(code),
+      new Date(Date.now() + 10 * 60_000),
+      userId,
+      60_000,
+    );
+    if (!stored) throw new ApiException(429, ApiErrorCode.RATE_LIMITED, '인증 코드는 1분에 한 번 요청할 수 있습니다.');
+    await this.email.sendVerificationCode(email, code);
+    return { status: 'verification_required' as const, email };
+  }
+
+  async confirmEmailChange(userId: string, input: VerifyEmailChangeDto) {
+    const email = await this.repository.confirmEmailChange(userId, this.hashChallenge(input.code), new Date());
+    if (!email) throw this.invalidChallenge();
+    return { email, emailVerified: true };
   }
 
   async login(input: EmailPasswordDto) {

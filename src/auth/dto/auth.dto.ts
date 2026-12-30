@@ -38,6 +38,19 @@ export class VerifyEmailDto extends EmailDto {
   code!: string;
 }
 
+export class RequestEmailChangeDto extends EmailDto {
+  @IsString()
+  @MinLength(8)
+  @MaxLength(72)
+  currentPassword!: string;
+}
+
+export class VerifyEmailChangeDto {
+  @IsString()
+  @Matches(/^\d{6}$/)
+  code!: string;
+}
+
 export class ResetPasswordDto {
   @IsString()
   @MinLength(32)
