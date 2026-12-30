@@ -65,6 +65,10 @@ export class AuthService {
     return user;
   }
 
+  async deleteCurrentUser(userId: string): Promise<void> {
+    await this.repository.deleteUser(userId);
+  }
+
   async socialLogin(provider: OAuthProvider, idToken: string) {
     const external = await this.oauth.verify(provider, idToken);
     const identity = await this.repository.findIdentity(provider, external.subject);

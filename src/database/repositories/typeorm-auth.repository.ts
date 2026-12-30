@@ -29,6 +29,10 @@ export class TypeOrmAuthRepository extends AuthRepository {
     });
   }
 
+  async deleteUser(userId: string) {
+    await this.users.delete({ id: userId });
+  }
+
   createUser(record: NewUserRecord) { return this.users.save(this.users.create(record)); }
 
   findIdentity(provider: OAuthProvider, subject: string) {

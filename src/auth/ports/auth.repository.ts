@@ -23,6 +23,7 @@ export abstract class AuthRepository {
   abstract findUserByEmail(email: string): Promise<UserEntity | null>;
   abstract findUserById(userId: string): Promise<UserEntity | null>;
   abstract getCurrentUser(userId: string): Promise<Pick<UserEntity, 'id' | 'email' | 'emailVerifiedAt' | 'profileCompleted' | 'createdAt'> | null>;
+  abstract deleteUser(userId: string): Promise<void>;
   abstract createUser(record: NewUserRecord): Promise<UserEntity>;
   abstract createSocialUserWithIdentity(record: NewUserRecord, provider: OAuthProvider, subject: string): Promise<UserEntity>;
   abstract findIdentity(provider: OAuthProvider, subject: string): Promise<AuthIdentityEntity | null>;
