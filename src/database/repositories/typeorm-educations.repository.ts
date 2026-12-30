@@ -7,6 +7,7 @@ import { EducationsRepository } from '../../profiles/ports/educations.repository
 import { profileChangedEvent } from '../../profiles/profile-changed.event';
 import { TypeOrmEventOutboxRepository } from './typeorm-event-outbox.repository';
 import { CursorKey } from '../../common/pagination';
+import type { JsonValue } from '../../profiles/dto/profile-item.dto';
 
 @Injectable()
 export class TypeOrmEducationsRepository extends EducationsRepository {
@@ -26,9 +27,9 @@ export class TypeOrmEducationsRepository extends EducationsRepository {
     return this.educations.countBy({ userId });
   }
 
-  create(userId: string, name: string, acquiredAt: string | null) {
+  create(userId: string, name: string, acquiredAt: string | null, metadata: Record<string, JsonValue>) {
     return this.dataSource.transaction(async (manager) => {
-      const education = await manager.save(manager.create(ProfileEducationEntity, { userId, name, acquiredAt }));
+      const education = await manager.save(manager.create(ProfileEducationEntity, { userId, name, acquiredAt, metadata }));
       await this.outbox.enqueueInTransaction(manager, profileChangedEvent(userId));
       return education;
     });

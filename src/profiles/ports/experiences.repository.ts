@@ -2,7 +2,7 @@ import { ProfileExperienceEntity } from '../entities/profile-experience.entity';
 import { ProfileItemCursor } from '../profile-cursor';
 import { ProfileItemPage } from './profile-item-page';
 
-export type ExperienceValues = Pick<ProfileExperienceEntity, 'name' | 'acquiredAt'>;
+export type ExperienceValues = Pick<ProfileExperienceEntity, 'name' | 'acquiredAt' | 'metadata'>;
 
 export abstract class ExperiencesRepository {
   abstract list(userId: string, cursor: ProfileItemCursor | null, limit: number): Promise<ProfileItemPage<ProfileExperienceEntity>>;

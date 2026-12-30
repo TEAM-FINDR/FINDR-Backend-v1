@@ -7,6 +7,7 @@ import { profileChangedEvent } from '../../profiles/profile-changed.event';
 import { TypeOrmEventOutboxRepository } from './typeorm-event-outbox.repository';
 import { ProfileItemCursor } from '../../profiles/profile-cursor';
 import { ProfileItemPage } from '../../profiles/ports/profile-item-page';
+import type { JsonValue } from '../../profiles/dto/profile-item.dto';
 
 @Injectable()
 export class TypeOrmSkillsRepository extends SkillsRepository {
@@ -31,14 +32,14 @@ export class TypeOrmSkillsRepository extends SkillsRepository {
     return { items, nextCursor, total: count };
   }
 
-  create(userId: string, name: string, acquiredAt: string | null) {
+  create(userId: string, name: string, acquiredAt: string | null, metadata: Record<string, JsonValue>) {
     return this.dataSource.transaction(async (manager) => {
       const [created] = await manager.query(
-        `INSERT INTO "profile_skills" ("user_id", "name", "acquired_at")
-         VALUES ($1, $2, $3)
+        `INSERT INTO "profile_skills" ("user_id", "name", "acquired_at", "metadata")
+         VALUES ($1, $2, $3, $4::jsonb)
          ON CONFLICT ("user_id", lower("name")) DO NOTHING
          RETURNING "id", "created_at" AS "createdAt"`,
-        [userId, name, acquiredAt],
+        [userId, name, acquiredAt, JSON.stringify(metadata)],
       ) as Array<Pick<ProfileSkillEntity, 'id' | 'createdAt'>>;
       if (!created) return null;
       await this.outbox.enqueueInTransaction(manager, profileChangedEvent(userId));

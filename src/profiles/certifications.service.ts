@@ -11,12 +11,12 @@ export class CertificationsService {
 
   async list(userId: string, query: ProfileListQueryDto): Promise<ProfileItemListResponse> {
     const page = await this.certifications.list(userId, decodeProfileCursor(query.cursor), query.limit);
-    const items = page.items.map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
+    const items = page.items.map(({ id, name, acquiredAt, metadata, createdAt }) => ({ id, name, acquiredAt, metadata, createdAt }));
     return { items, nextCursor: page.nextCursor ? encodeProfileCursor(page.nextCursor) : null, total: page.total };
   }
 
   async create(userId: string, input: ProfileItemDto): Promise<ProfileItemCreatedResponse> {
-    const { id, createdAt } = await this.certifications.create(userId, input.name, input.acquiredAt ?? null);
+    const { id, createdAt } = await this.certifications.create(userId, input.name, input.acquiredAt ?? null, input.metadata ?? {});
     return { id, status: 'CREATED', createdAt };
   }
 

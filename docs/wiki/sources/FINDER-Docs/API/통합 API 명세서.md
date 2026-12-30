@@ -54,6 +54,8 @@
 | POST | `/api/v1/profile/skills` | 역량 등록 | Yes |
 | DELETE | `/api/v1/profile/skills/{id}` | 역량 삭제 | Yes |
 
+프로필 이력(자격, 교육, 경험, 역량)의 생성 요청과 목록 응답은 공통 `name`, `acquiredAt`, `metadata` 필드를 사용합니다. `metadata`는 선택적 JSON 객체이며 키 이름은 제한하지 않습니다. 값은 JSON scalar, array, object, 또는 `null`을 허용합니다. 경험 수정 요청에서 `metadata`를 생략하면 기존 값을 유지하고, 객체를 보내면 해당 객체로 교체합니다. 목록 응답은 `metadata`를 포함하며 cursor 페이지네이션을 사용합니다.
+
 ### 기회·기관·지원
 
 | Method | Path | 통합 기능 | 인증 |

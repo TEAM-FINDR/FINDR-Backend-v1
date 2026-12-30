@@ -13,18 +13,22 @@ export class ExperiencesService {
 
   async list(userId: string, query: ProfileListQueryDto): Promise<ProfileItemListResponse> {
     const page = await this.experiences.list(userId, decodeProfileCursor(query.cursor), query.limit);
-    const items = page.items.map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
+    const items = page.items.map(({ id, name, acquiredAt, metadata, createdAt }) => ({ id, name, acquiredAt, metadata, createdAt }));
     return { items, nextCursor: page.nextCursor ? encodeProfileCursor(page.nextCursor) : null, total: page.total };
   }
 
-  async create(userId: string, { name, acquiredAt = null }: ProfileItemDto): Promise<ProfileItemCreatedResponse> {
-    const { id, createdAt } = await this.experiences.create(userId, { name, acquiredAt });
+  async create(userId: string, { name, acquiredAt = null, metadata = {} }: ProfileItemDto): Promise<ProfileItemCreatedResponse> {
+    const { id, createdAt } = await this.experiences.create(userId, { name, acquiredAt, metadata });
     return { id, status: 'CREATED', createdAt };
   }
 
-  async update(userId: string, id: string, { name, acquiredAt }: ProfileItemDto) {
+  async update(userId: string, id: string, { name, acquiredAt, metadata }: ProfileItemDto) {
     // omitted keeps the stored date, null clears it
-    const updatedAt = await this.experiences.update(userId, id, { name, ...(acquiredAt !== undefined && { acquiredAt }) });
+    const updatedAt = await this.experiences.update(userId, id, {
+      name,
+      ...(acquiredAt !== undefined && { acquiredAt }),
+      ...(metadata !== undefined && { metadata }),
+    });
     if (!updatedAt) throw notFound();
     return { id, status: 'ACTIVE' as const, updatedAt };
   }

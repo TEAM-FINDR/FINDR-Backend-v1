@@ -21,7 +21,7 @@
 | D-008 | APP 전용 기기 API | 통합 OpenAPI에는 공통 경로 40개가 있고 APP OpenAPI에는 `/devices`, `/devices/{id}` 2개가 추가됩니다. | APP 전용 API로 분류하고 WEB 공통 계약에 섞지 않음 |
 | D-009 | 기능 구현 상태 | APP/WEB 기능 자료 다수는 상태가 `기획`으로 기록되어 있습니다. | 기능 요구사항으로 표시하고 구현 상태를 추정하지 않음 |
 | D-010 | 원본 export 중복 | 일부 API CSV와 기능 CSV는 기본 파일과 `_all.csv` 파일이 같은 크기·내용인 export 중복일 수 있습니다. | 삭제하지 않고 체크섬과 원본 경로로 추적; 내용 동일성은 전체성 검증에서 확인 |
-| D-011 | 프로필 완료 기준 | `profileCompleted`는 가입·로그인 응답에 나오지만, 프로필 완료에 필요한 필드와 갱신 시점이 정의되지 않았습니다. 앱 기능 문서는 이름·생년·지역 입력을 언급하지만 완료 판정 규칙은 없습니다. | 판정 규칙 승인 전에는 `profile_completed` 자동 갱신을 추가하지 않음 |
+| D-011 | 프로필 완료 기준 및 이름 필드 | `profileCompleted`는 가입·로그인 응답에 나오지만, 프로필 완료에 필요한 필드와 갱신 시점이 정의되지 않았습니다. APP-PROFILE-01과 WEB-PROFILE-01은 이름·생년·지역을 요구하지만 통합 API의 `GET/PATCH /profile`에는 구체적인 request/response schema가 없습니다. 현재 프로필 API DTO와 응답은 `birthYear`, `region`, `status`, `interests`를 다루며 이름은 포함하지 않습니다. 이름이 계정 정보인지 프로필 정보인지, 프로필 API에서 받아야 하는지 결정이 필요합니다. | 필드 소유권과 완료 규칙 승인 전에는 이름 추가 및 `profile_completed` 자동 갱신을 하지 않음 |
 | D-012 | 프로필 지역·현재 상태 값 | API 원본은 `region`과 `status`를 enum으로 검증한다고 적지만 허용값 목록은 없습니다. 앱 기능 문서는 중학생·고등학생·대학생·취업 준비·직장인 등을 예시로 들며 확정 enum은 제시하지 않습니다. | 현재는 문자열 검증을 유지하고 허용값 목록을 제품 결정으로 남김 |
 | D-013 | 기회·저장 목록 query | OpenAPI 원본은 구현되지 않은 `status`, `deadline`, `eligibility`, `page`, 저장 목록 `sort`를 노출합니다. | 지원하지 않는 query는 통합 OpenAPI에서 제거했습니다. 기회 목록은 `query`, `category`, `region`, `format`, `sort=latest|deadline`, `cursor`, `limit`을 지원 |
 
