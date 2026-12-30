@@ -37,6 +37,6 @@ import { TypeOrmAuthRepository } from '../database/repositories/typeorm-auth.rep
     AccessTokenGuard,
     { provide: AuthRepository, useClass: TypeOrmAuthRepository },
   ],
-  exports: [AccessTokenGuard, JwtModule, TokenService],
+  exports: [AccessTokenGuard, AuthService, JwtModule, TokenService],
 })
 export class AuthModule {}

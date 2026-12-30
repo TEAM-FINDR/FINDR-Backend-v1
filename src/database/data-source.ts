@@ -16,7 +16,19 @@ import { ProfileCertificationEntity } from '../profiles/entities/profile-certifi
 import { CreateProfileCertifications1798500000003 } from './migrations/1798500000003-CreateProfileCertifications';
 import { ProfileExperienceEntity } from '../profiles/entities/profile-experience.entity';
 import { CreateProfileExperiences1798500000004 } from './migrations/1798500000004-CreateProfileExperiences';
+import { ProfileEducationEntity } from '../profiles/entities/profile-education.entity';
+import { ProfileEntity } from '../profiles/entities/profile.entity';
+import { NotificationEntity } from '../notifications/entities/notification.entity';
+import { OrganizationEntity } from '../organizations/entities/organization.entity';
+import { OpportunityEntity } from '../opportunities/entities/opportunity.entity';
+import { OpportunityApplyClickEntity } from '../opportunities/entities/opportunity-apply-click.entity';
+import { SavedOpportunityEntity } from '../saved/entities/saved-opportunity.entity';
 import { AddProfileListCursorIndexes1798500000005 } from './migrations/1798500000005-AddProfileListCursorIndexes';
+import { CreateProfileEducations1798500000006 } from './migrations/1798500000006-CreateProfileEducations';
+import { CreateProfiles1798500000007 } from './migrations/1798500000007-CreateProfiles';
+import { CreateNotifications1798500000008 } from './migrations/1798500000008-CreateNotifications';
+import { CreateOpportunities1798500000009 } from './migrations/1798500000009-CreateOpportunities';
+import { CreateSavedOpportunities1798500000010 } from './migrations/1798500000010-CreateSavedOpportunities';
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -29,6 +41,7 @@ export default new DataSource({
   entities: [
     UserEntity, AuthIdentityEntity, AuthSessionEntity, AuthChallengeEntity, DomainEventEntity,
     DeviceEntity, ProfileSkillEntity, ProfileCertificationEntity, ProfileExperienceEntity,
+    ProfileEducationEntity, ProfileEntity, NotificationEntity, OrganizationEntity, OpportunityEntity, OpportunityApplyClickEntity, SavedOpportunityEntity,
   ],
   migrations: [
     CreateAuthTables1700000000000, CreateDomainEventOutbox1793817418067,
@@ -37,6 +50,11 @@ export default new DataSource({
     CreateProfileCertifications1798500000003,
     CreateProfileExperiences1798500000004,
     AddProfileListCursorIndexes1798500000005,
+    CreateProfileEducations1798500000006,
+    CreateProfiles1798500000007,
+    CreateNotifications1798500000008,
+    CreateOpportunities1798500000009,
+    CreateSavedOpportunities1798500000010,
   ],
   synchronize: false,
 });

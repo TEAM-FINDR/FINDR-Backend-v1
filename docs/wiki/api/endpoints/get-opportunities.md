@@ -48,28 +48,7 @@
                                       }
                        },
                        {
-                           "name":  "status",
-                           "in":  "query",
-                           "schema":  {
-                                          "type":  "string"
-                                      }
-                       },
-                       {
                            "name":  "format",
-                           "in":  "query",
-                           "schema":  {
-                                          "type":  "string"
-                                      }
-                       },
-                       {
-                           "name":  "deadline",
-                           "in":  "query",
-                           "schema":  {
-                                          "type":  "string"
-                                      }
-                       },
-                       {
-                           "name":  "eligibility",
                            "in":  "query",
                            "schema":  {
                                           "type":  "string"
@@ -79,15 +58,9 @@
                            "name":  "sort",
                            "in":  "query",
                            "schema":  {
-                                          "type":  "string"
-                                      }
-                       },
-                       {
-                           "name":  "page",
-                           "in":  "query",
-                           "schema":  {
-                                          "type":  "integer",
-                                          "minimum":  1
+                                          "type":  "string",
+                                          "enum":  ["latest", "deadline"],
+                                          "default":  "latest"
                                       }
                        }
                    ],
