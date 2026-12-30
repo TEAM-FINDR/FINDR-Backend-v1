@@ -11,12 +11,12 @@ export class SkillsService {
 
   async list(userId: string, query: ProfileListQueryDto): Promise<ProfileItemListResponse> {
     const page = await this.skills.list(userId, decodeProfileCursor(query.cursor), query.limit);
-    const items = page.items.map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
+    const items = page.items.map(({ id, name, acquiredAt, metadata, createdAt }) => ({ id, name, acquiredAt, metadata, createdAt }));
     return { items, nextCursor: page.nextCursor ? encodeProfileCursor(page.nextCursor) : null, total: page.total };
   }
 
   async create(userId: string, input: ProfileItemDto): Promise<ProfileItemCreatedResponse> {
-    const created = await this.skills.create(userId, input.name, input.acquiredAt ?? null);
+    const created = await this.skills.create(userId, input.name, input.acquiredAt ?? null, input.metadata ?? {});
     if (!created) throw new ApiException(409, ApiErrorCode.RESOURCE_CONFLICT, '이미 등록된 역량입니다.', 'name');
     return { id: created.id, status: 'CREATED', createdAt: created.createdAt };
   }

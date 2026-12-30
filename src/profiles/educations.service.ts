@@ -14,7 +14,7 @@ export class EducationsService {
       this.educations.count(userId),
     ]);
     const items = rows.slice(0, limit)
-      .map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
+      .map(({ id, name, acquiredAt, metadata, createdAt }) => ({ id, name, acquiredAt, metadata, createdAt }));
     return {
       items,
       nextCursor: nextCursorOf(rows, limit, ({ createdAt, id }) => ({ at: createdAt, id })),
@@ -23,7 +23,7 @@ export class EducationsService {
   }
 
   async create(userId: string, input: ProfileItemDto): Promise<ProfileItemCreatedResponse> {
-    const { id, createdAt } = await this.educations.create(userId, input.name, input.acquiredAt ?? null);
+    const { id, createdAt } = await this.educations.create(userId, input.name, input.acquiredAt ?? null, input.metadata ?? {});
     return { id, status: 'CREATED', createdAt };
   }
 

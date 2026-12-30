@@ -8,6 +8,7 @@ import { profileChangedEvent } from '../../profiles/profile-changed.event';
 import { TypeOrmEventOutboxRepository } from './typeorm-event-outbox.repository';
 import { ProfileItemCursor } from '../../profiles/profile-cursor';
 import { ProfileItemPage } from '../../profiles/ports/profile-item-page';
+import type { JsonValue } from '../../profiles/dto/profile-item.dto';
 
 @Injectable()
 export class TypeOrmCertificationsRepository extends CertificationsRepository {
@@ -32,9 +33,9 @@ export class TypeOrmCertificationsRepository extends CertificationsRepository {
     return { items, nextCursor, total: count };
   }
 
-  create(userId: string, name: string, acquiredAt: string | null) {
+  create(userId: string, name: string, acquiredAt: string | null, metadata: Record<string, JsonValue>) {
     return this.dataSource.transaction(async (manager) => {
-      const certification = await manager.save(manager.create(ProfileCertificationEntity, { userId, name, acquiredAt }));
+      const certification = await manager.save(manager.create(ProfileCertificationEntity, { userId, name, acquiredAt, metadata }));
       await this.outbox.enqueueInTransaction(manager, profileChangedEvent(userId));
       return certification;
     });
