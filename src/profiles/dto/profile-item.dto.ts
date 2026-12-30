@@ -22,7 +22,7 @@ export interface ProfileItemResponse {
 
 export interface ProfileItemListResponse {
   items: ProfileItemResponse[];
-  nextCursor: null;
+  nextCursor: string | null;
   total: number;
 }
 

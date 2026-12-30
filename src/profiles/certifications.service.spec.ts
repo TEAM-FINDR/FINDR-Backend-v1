@@ -9,11 +9,11 @@ const createdAt = new Date('2026-01-01T00:00:00Z');
 const row = { id: 'c1', userId: 'u1', name: 'SQLD', acquiredAt: null, createdAt };
 
 function fake(overrides: Partial<CertificationsRepository> = {}): CertificationsRepository {
-  return { findByUserId: async () => [row], create: async () => row, delete: async () => true, ...overrides };
+  return { list: async () => ({ items: [row], nextCursor: null, total: 1 }), create: async () => row, delete: async () => true, ...overrides };
 }
 
 test('list maps rows without userId', async () => {
-  assert.deepEqual(await new CertificationsService(fake()).list('u1'), {
+  assert.deepEqual(await new CertificationsService(fake()).list('u1', { limit: 20 }), {
     items: [{ id: 'c1', name: 'SQLD', acquiredAt: null, createdAt }], nextCursor: null, total: 1,
   });
 });

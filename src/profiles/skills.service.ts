@@ -1,15 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { ApiErrorCode, ApiException } from '../common/errors/api-error';
 import { ProfileItemCreatedResponse, ProfileItemDto, ProfileItemListResponse } from './dto/profile-item.dto';
+import { ProfileListQueryDto } from './dto/profile-list-query.dto';
 import { SkillsRepository } from './ports/skills.repository';
+import { decodeProfileCursor, encodeProfileCursor } from './profile-cursor';
 
 @Injectable()
 export class SkillsService {
   constructor(private readonly skills: SkillsRepository) {}
 
-  async list(userId: string): Promise<ProfileItemListResponse> {
-    const items = (await this.skills.list(userId)).map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
-    return { items, nextCursor: null, total: items.length };
+  async list(userId: string, query: ProfileListQueryDto): Promise<ProfileItemListResponse> {
+    const page = await this.skills.list(userId, decodeProfileCursor(query.cursor), query.limit);
+    const items = page.items.map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
+    return { items, nextCursor: page.nextCursor ? encodeProfileCursor(page.nextCursor) : null, total: page.total };
   }
 
   async create(userId: string, input: ProfileItemDto): Promise<ProfileItemCreatedResponse> {

@@ -1,10 +1,11 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, UseGuards } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { AccessTokenGuard } from '../auth/auth.guard';
 import { AuthUser } from '../auth/auth.types';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { IdParamDto } from '../common/dto/id-param.dto';
 import { ProfileItemDto } from './dto/profile-item.dto';
+import { ProfileListQueryDto } from './dto/profile-list-query.dto';
 import { ExperiencesService } from './experiences.service';
 
 @ApiTags('프로필')
@@ -16,7 +17,9 @@ export class ExperiencesController {
 
   @Get()
   @ApiOperation({ summary: '경험 이력 조회' })
-  list(@CurrentUser() user: AuthUser) { return this.experiences.list(user.userId); }
+  @ApiQuery({ name: 'cursor', required: false, type: String, description: 'Opaque cursor from the previous response.' })
+  @ApiQuery({ name: 'limit', required: false, type: Number, minimum: 1, maximum: 100, default: 20 })
+  list(@CurrentUser() user: AuthUser, @Query() query: ProfileListQueryDto) { return this.experiences.list(user.userId, query); }
 
   @Post()
   @ApiOperation({ summary: '경험 이력 등록' })
