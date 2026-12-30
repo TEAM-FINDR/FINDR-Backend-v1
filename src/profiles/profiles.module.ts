@@ -47,5 +47,6 @@ import { SkillsService } from './skills.service';
     { provide: ExperiencesRepository, useClass: TypeOrmExperiencesRepository },
     { provide: EducationsRepository, useClass: TypeOrmEducationsRepository },
   ],
+  exports: [ProfileService],
 })
 export class ProfilesModule {}
