@@ -29,6 +29,9 @@ import { CreateProfiles1798500000007 } from './migrations/1798500000007-CreatePr
 import { CreateNotifications1798500000008 } from './migrations/1798500000008-CreateNotifications';
 import { CreateOpportunities1798500000009 } from './migrations/1798500000009-CreateOpportunities';
 import { CreateSavedOpportunities1798500000010 } from './migrations/1798500000010-CreateSavedOpportunities';
+import { TermEntity } from '../terms/entities/term.entity';
+import { UserTermConsentEntity } from '../terms/entities/user-term-consent.entity';
+import { CreateTermsAndConsents1798500000011 } from './migrations/1798500000011-CreateTermsAndConsents';
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -42,6 +45,7 @@ export default new DataSource({
     UserEntity, AuthIdentityEntity, AuthSessionEntity, AuthChallengeEntity, DomainEventEntity,
     DeviceEntity, ProfileSkillEntity, ProfileCertificationEntity, ProfileExperienceEntity,
     ProfileEducationEntity, ProfileEntity, NotificationEntity, OrganizationEntity, OpportunityEntity, OpportunityApplyClickEntity, SavedOpportunityEntity,
+    TermEntity, UserTermConsentEntity,
   ],
   migrations: [
     CreateAuthTables1700000000000, CreateDomainEventOutbox1793817418067,
@@ -55,6 +59,7 @@ export default new DataSource({
     CreateNotifications1798500000008,
     CreateOpportunities1798500000009,
     CreateSavedOpportunities1798500000010,
+    CreateTermsAndConsents1798500000011,
   ],
   synchronize: false,
 });

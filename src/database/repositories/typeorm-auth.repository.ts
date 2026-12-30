@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, IsNull, MoreThan, Repository } from 'typeorm';
 import { OAuthProvider } from '../../auth/auth.types';
 import { AuthChallengeEntity } from '../../auth/entities/auth-challenge.entity';
-import { EMAIL_VERIFICATION_PURPOSE, PASSWORD_RESET_PURPOSE } from '../../auth/auth.constants';
+import { EMAIL_CHANGE_PURPOSE, EMAIL_VERIFICATION_PURPOSE, PASSWORD_RESET_PURPOSE } from '../../auth/auth.constants';
 import { AuthIdentityEntity } from '../../auth/entities/auth-identity.entity';
 import { AuthSessionEntity } from '../../auth/entities/auth-session.entity';
 import { UserEntity } from '../../auth/entities/user.entity';
@@ -27,6 +27,10 @@ export class TypeOrmAuthRepository extends AuthRepository {
       where: { id: userId },
       select: { id: true, email: true, emailVerifiedAt: true, profileCompleted: true, createdAt: true },
     });
+  }
+
+  async deleteUser(userId: string) {
+    await this.users.delete({ id: userId });
   }
 
   createUser(record: NewUserRecord) { return this.users.save(this.users.create(record)); }
@@ -67,7 +71,9 @@ export class TypeOrmAuthRepository extends AuthRepository {
       if (minimumIntervalMs !== undefined) {
         const recentChallenge = await challengeRepository.findOne({
           where: {
-            email: record.email,
+            ...(record.purpose === EMAIL_CHANGE_PURPOSE && record.userId
+              ? { userId: record.userId }
+              : { email: record.email }),
             purpose: record.purpose,
             createdAt: MoreThan(new Date(at.getTime() - minimumIntervalMs)),
           },
@@ -76,7 +82,13 @@ export class TypeOrmAuthRepository extends AuthRepository {
       }
 
       await challengeRepository.update(
-        { email: record.email, purpose: record.purpose, consumedAt: IsNull() },
+        {
+          ...(record.purpose === EMAIL_CHANGE_PURPOSE && record.userId
+            ? { userId: record.userId }
+            : { email: record.email }),
+          purpose: record.purpose,
+          consumedAt: IsNull(),
+        },
         { consumedAt: at },
       );
       await challengeRepository.save(challengeRepository.create({ ...record, consumedAt: null }));
@@ -108,6 +120,39 @@ export class TypeOrmAuthRepository extends AuthRepository {
       await challengeRepository.save(challenge);
       await userRepository.save(user);
       return user;
+    });
+  }
+
+  confirmEmailChange(userId: string, tokenHash: string, at: Date) {
+    return this.dataSource.transaction(async (manager) => {
+      const challengeRepository = manager.getRepository(AuthChallengeEntity);
+      const challenge = await challengeRepository.findOne({
+        where: {
+          userId,
+          purpose: EMAIL_CHANGE_PURPOSE,
+          tokenHash,
+          consumedAt: IsNull(),
+          expiresAt: MoreThan(at),
+        },
+        lock: { mode: 'pessimistic_write' },
+        order: { createdAt: 'DESC' },
+      });
+      if (!challenge) return null;
+
+      const userRepository = manager.getRepository(UserEntity);
+      const user = await userRepository.findOne({
+        where: { id: userId },
+        lock: { mode: 'pessimistic_write' },
+      });
+      if (!user) return null;
+
+      challenge.consumedAt = at;
+      user.email = challenge.email;
+      user.emailVerifiedAt = at;
+      user.updatedAt = at;
+      await challengeRepository.save(challenge);
+      await userRepository.save(user);
+      return user.email;
     });
   }
 

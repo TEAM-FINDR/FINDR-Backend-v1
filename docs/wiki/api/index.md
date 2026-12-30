@@ -14,6 +14,8 @@ API 계약은 통합 OpenAPI의 operation 단위로 분할했습니다. 원본 �
 
 | Method | 경로 | 요약 | 계약 페이지 |
 |---|---|---|---|
+| PATCH | `/users/me` | 계정 및 프로필 수정, 이메일 변경 요청 | [계정 수정](endpoints/patch-users-me.md) |
+| POST | `/users/me/email-change/confirm` | 이메일 변경 코드 확인 | [이메일 변경 확인](endpoints/post-users-me-email-change-confirm.md) |
 
 ## 프로필
 
