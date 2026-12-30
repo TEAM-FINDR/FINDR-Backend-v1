@@ -26,13 +26,6 @@
                        },
                        {
                            "$ref":  "#/components/parameters/limit"
-                       },
-                       {
-                           "name":  "sort",
-                           "in":  "query",
-                           "schema":  {
-                                          "type":  "string"
-                                      }
                        }
                    ],
     "responses":  {

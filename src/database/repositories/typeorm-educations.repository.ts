@@ -6,6 +6,7 @@ import { ProfileEducationEntity } from '../../profiles/entities/profile-educatio
 import { EducationsRepository } from '../../profiles/ports/educations.repository';
 import { profileChangedEvent } from '../../profiles/profile-changed.event';
 import { TypeOrmEventOutboxRepository } from './typeorm-event-outbox.repository';
+import { CursorKey } from '../../common/pagination';
 
 @Injectable()
 export class TypeOrmEducationsRepository extends EducationsRepository {
@@ -15,8 +16,14 @@ export class TypeOrmEducationsRepository extends EducationsRepository {
     @Inject(EventOutboxRepository) private readonly outbox: TypeOrmEventOutboxRepository,
   ) { super(); }
 
-  findByUserId(userId: string) {
-    return this.educations.find({ where: { userId }, order: { createdAt: 'DESC', id: 'DESC' } });
+  findPage(userId: string, take: number, after: CursorKey | null) {
+    const query = this.educations.createQueryBuilder('education').where('education.userId = :userId', { userId });
+    if (after) query.andWhere('(education.createdAt, education.id) < (:at, :id)', after);
+    return query.orderBy('education.createdAt', 'DESC').addOrderBy('education.id', 'DESC').limit(take).getMany();
+  }
+
+  count(userId: string) {
+    return this.educations.countBy({ userId });
   }
 
   create(userId: string, name: string, acquiredAt: string | null) {

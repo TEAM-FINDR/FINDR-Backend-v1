@@ -1,7 +1,7 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity({ name: 'profile_educations' })
-@Index('profile_educations_user_id_idx', ['userId'])
+@Index('profile_educations_list_cursor_idx', ['userId', 'createdAt', 'id'])
 export class ProfileEducationEntity {
   @PrimaryGeneratedColumn('uuid')
   id!: string;
@@ -15,6 +15,6 @@ export class ProfileEducationEntity {
   @Column({ name: 'acquired_at', type: 'date', nullable: true })
   acquiredAt!: string | null;
 
-  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz', precision: 3 })
   createdAt!: Date;
 }

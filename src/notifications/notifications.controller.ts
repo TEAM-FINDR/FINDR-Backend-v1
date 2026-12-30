@@ -1,10 +1,10 @@
-import { Body, Controller, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AccessTokenGuard } from '../auth/auth.guard';
 import { AuthUser } from '../auth/auth.types';
 import { CurrentUser } from '../auth/current-user.decorator';
 import { IdParamDto } from '../common/dto/id-param.dto';
-import { MarkReadDto, NotificationListQueryDto } from './dto/notifications.dto';
+import { NotificationListQueryDto } from './dto/notifications.dto';
 import { NotificationsService } from './notifications.service';
 
 @ApiTags('알림')
@@ -22,14 +22,14 @@ export class NotificationsController {
 
   @Patch(':id/read')
   @ApiOperation({ summary: '알림 읽음 처리' })
-  markRead(@CurrentUser() user: AuthUser, @Param() { id }: IdParamDto, @Body() _input: MarkReadDto) {
+  markRead(@CurrentUser() user: AuthUser, @Param() { id }: IdParamDto) {
     return this.notifications.markRead(user.userId, id);
   }
 
   @Post('read-all')
   @HttpCode(200)
   @ApiOperation({ summary: '알림 모두 읽음 처리' })
-  markAllRead(@CurrentUser() user: AuthUser, @Body() _input: MarkReadDto) {
+  markAllRead(@CurrentUser() user: AuthUser) {
     return this.notifications.markAllRead(user.userId);
   }
 }

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ApiErrorCode, ApiException } from '../common/errors/api-error';
+import { CursorQueryDto, decodeCursor, nextCursorOf } from '../common/pagination';
 import { ProfileItemCreatedResponse, ProfileItemDto, ProfileItemListResponse } from './dto/profile-item.dto';
 import { EducationsRepository } from './ports/educations.repository';
 
@@ -7,10 +8,18 @@ import { EducationsRepository } from './ports/educations.repository';
 export class EducationsService {
   constructor(private readonly educations: EducationsRepository) {}
 
-  async list(userId: string): Promise<ProfileItemListResponse> {
-    const items = (await this.educations.findByUserId(userId))
+  async list(userId: string, { cursor, limit }: CursorQueryDto): Promise<ProfileItemListResponse> {
+    const [rows, total] = await Promise.all([
+      this.educations.findPage(userId, limit + 1, decodeCursor(cursor)),
+      this.educations.count(userId),
+    ]);
+    const items = rows.slice(0, limit)
       .map(({ id, name, acquiredAt, createdAt }) => ({ id, name, acquiredAt, createdAt }));
-    return { items, nextCursor: null, total: items.length };
+    return {
+      items,
+      nextCursor: nextCursorOf(rows, limit, ({ createdAt, id }) => ({ at: createdAt, id })),
+      total,
+    };
   }
 
   async create(userId: string, input: ProfileItemDto): Promise<ProfileItemCreatedResponse> {

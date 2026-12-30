@@ -9,11 +9,11 @@ const createdAt = new Date('2026-01-01T00:00:00Z');
 const row = { id: 'e1', userId: 'u1', name: '컴퓨터공학과', acquiredAt: null, createdAt };
 
 function fake(overrides: Partial<EducationsRepository> = {}): EducationsRepository {
-  return { findByUserId: async () => [row], create: async () => row, delete: async () => true, ...overrides };
+  return { findPage: async () => [row], count: async () => 1, create: async () => row, delete: async () => true, ...overrides };
 }
 
 test('list maps rows without userId', async () => {
-  assert.deepEqual(await new EducationsService(fake()).list('u1'), {
+  assert.deepEqual(await new EducationsService(fake()).list('u1', { limit: 20 }), {
     items: [{ id: 'e1', name: '컴퓨터공학과', acquiredAt: null, createdAt }], nextCursor: null, total: 1,
   });
 });
